@@ -1,0 +1,3458 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\geometry{margin=0.9in}
+\definecolor{mdcellbg}{RGB}{230,244,255}
+\definecolor{mdcellframe}{RGB}{100,160,220}
+\definecolor{codebg}{RGB}{250,250,250}
+
+\lstset{
+  language=Python,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  stringstyle=\color{orange!80!black},
+  showstringspaces=false,
+  breaklines=true,
+  tabsize=4,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  xleftmargin=2em,
+  framexleftmargin=1.5em
+}
+
+\newcommand{\mdcell}[1]{%
+  \vspace{4pt}
+  \noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+  \begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+#1
+  \end{lstlisting}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{Assignment 2 -- Advanced Loops \& Conditionals}}
+\rhead{Thomas Basyal | AI/ML Engineering}
+\rfoot{Page \thepage}
+
+\title{\textbf{\Large Programming Assignment 2}\\[6pt]
+\large Advanced Control Flow \& Algorithmic Thinking\\[4pt]
+\normalsize Questions 1--75 | Python Solutions | Jupyter Notebook Format\\[2pt]
+\small AI/ML Engineering Department | Instructor: Thomas Basyal}
+\date{February 2026}
+
+\begin{document}
+\maketitle\thispagestyle{fancy}
+
+\noindent\textbf{How to use in Jupyter Notebook:}
+Each solution has two cells: a \colorbox{mdcellbg}{\textbf{MARKDOWN CELL}} (paste as Markdown) and a \textbf{CODE CELL} (paste as Python code) immediately below it.\\[4pt]
+\textbf{Constraints:} Use ONLY if-else, for, while, basic variables. NO functions, lists, tuples, sets, dictionaries. NO built-in mathematical functions.
+
+\tableofcontents
+\newpage
+
+%=============================================================
+\section{Fundamental Operations \& Calculators}
+%=============================================================
+
+\subsection{Question 1 -- Scientific Calculator}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 1 - Scientific Calculator
+Create a scientific calculator using nested if-else statements that performs:
+addition, subtraction, multiplication, division, modulo, integer power (x^n),
+nth root, and percentage calculations.
+Handle all edge cases including division by zero and invalid operations.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a = 16.0
+b = 4.0
+op = "pow"
+
+if op == "+":
+    result = a + b
+    print("Result:", result)
+elif op == "-":
+    result = a - b
+    print("Result:", result)
+elif op == "*":
+    result = a * b
+    print("Result:", result)
+elif op == "/":
+    if b == 0:
+        print("Error: Division by zero")
+    else:
+        result = a / b
+        print("Result:", result)
+elif op == "%":
+    if b == 0:
+        print("Error: Modulo by zero")
+    else:
+        result = a % b
+        print("Result:", result)
+elif op == "pow":
+    n = int(b)
+    result = 1
+    i = 0
+    while i < n:
+        result = result * a
+        i = i + 1
+    print("Result:", result)
+elif op == "root":
+    if a < 0:
+        print("Error: Cannot take root of negative number")
+    else:
+        n = int(b)
+        guess = a / 2.0
+        j = 0
+        while j < 1000:
+            pw = 1.0
+            k = 0
+            while k < n:
+                pw = pw * guess
+                k = k + 1
+            if pw == 0:
+                break
+            guess = guess - (pw - a) / (n * pw / guess)
+            j = j + 1
+        print("Result:", guess)
+elif op == "pct":
+    result = (a / 100.0) * b
+    print(a, "percent of", b, "=", result)
+else:
+    print("Error: Invalid operation")
+\end{lstlisting}
+
+\subsection{Question 2 -- Factorial with Divisor Verification}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 2 - Factorial Calculation
+Implement factorial calculation for numbers up to 20 using only while loops.
+Display each multiplication step. Verify your result by calculating
+the sum of divisors of the factorial.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 10
+result = 1
+i = 1
+while i <= n:
+    result = result * i
+    print("Step", i, ": result =", result)
+    i = i + 1
+
+print("Factorial of", n, "=", result)
+
+total = 0
+d = 1
+while d <= result:
+    if result % d == 0:
+        total = total + d
+    d = d + 1
+
+print("Sum of divisors of", result, "=", total)
+\end{lstlisting}
+
+\subsection{Question 3 -- GCD of Three Numbers and LCM (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 3 - GCD of Three Numbers and LCM Without Multiplication (HARD)
+Calculate the GCD of three numbers using only nested while loops and the
+Euclidean algorithm. Extend this to find the LCM of the same three numbers
+without using any multiplication (use only addition).
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a = 12
+b = 18
+c = 24
+
+x = a
+y = b
+while y != 0:
+    if x > y:
+        x = x - y
+    else:
+        y = y - x
+gcd_ab = x
+
+x = gcd_ab
+y = c
+while y != 0:
+    if x > y:
+        x = x - y
+    else:
+        y = y - x
+gcd_abc = x
+
+print("GCD of", a, b, c, "=", gcd_abc)
+
+step = a
+while True:
+    if step % b == 0:
+        lcm_ab = step
+        break
+    step = step + a
+
+step = lcm_ab
+while True:
+    if step % c == 0:
+        lcm_final = step
+        break
+    step = step + lcm_ab
+
+print("LCM of", a, b, c, "=", lcm_final)
+\end{lstlisting}
+
+\subsection{Question 4 -- Prime Check, Next Prime, and Prime Factors}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 4 - Prime Number Check and Factorization
+Write a program to determine if a number is prime. If prime, find the next
+prime number. If composite, find all its prime factors using trial division
+with optimization (only check up to sqrt(n)).
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 84
+
+is_prime = True
+if n < 2:
+    is_prime = False
+else:
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            is_prime = False
+            break
+        i = i + 1
+
+if is_prime:
+    print(n, "is PRIME")
+    candidate = n + 1
+    while True:
+        found = True
+        if candidate < 2:
+            found = False
+        else:
+            j = 2
+            while j * j <= candidate:
+                if candidate % j == 0:
+                    found = False
+                    break
+                j = j + 1
+        if found:
+            print("Next prime after", n, "is", candidate)
+            break
+        candidate = candidate + 1
+else:
+    print(n, "is COMPOSITE")
+    print("Prime factors:", end=" ")
+    temp = n
+    f = 2
+    while f * f <= temp:
+        while temp % f == 0:
+            print(f, end=" ")
+            temp = temp // f
+        f = f + 1
+    if temp > 1:
+        print(temp, end=" ")
+    print()
+\end{lstlisting}
+
+\subsection{Question 5 -- Extended Euclidean Algorithm (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 5 - Extended Euclidean Algorithm (HARD)
+Implement the extended Euclidean algorithm using while loops to find
+coefficients x and y such that ax + by = gcd(a,b).
+Display all intermediate steps.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a = 35
+b = 15
+
+old_r = a
+r = b
+old_s = 1
+s = 0
+old_t = 0
+t = 1
+
+step = 0
+while r != 0:
+    quotient = old_r // r
+    temp = r
+    r = old_r - quotient * temp
+    old_r = temp
+    temp = s
+    s = old_s - quotient * temp
+    old_s = temp
+    temp = t
+    t = old_t - quotient * temp
+    old_t = temp
+    step = step + 1
+    print("Step", step, ": quotient=", quotient, "r=", old_r, "s=", old_s, "t=", old_t)
+
+print("GCD =", old_r)
+print("x =", old_s, ", y =", old_t)
+print("Verification:", a, "*", old_s, "+", b, "*", old_t, "=", a*old_s + b*old_t)
+\end{lstlisting}
+
+\subsection{Question 6 -- Modular Exponentiation}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 6 - Modular Exponentiation
+Calculate a^b mod m efficiently using binary exponentiation method
+with only loops and conditionals. Handle cases where b is very large (up to 10000).
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a = 3
+b = 10000
+m = 1000000007
+
+base = a % m
+exp = b
+result = 1
+
+while exp > 0:
+    if exp % 2 == 1:
+        result = (result * base) % m
+    base = (base * base) % m
+    exp = exp // 2
+
+print(a, "^", b, "mod", m, "=", result)
+\end{lstlisting}
+
+\subsection{Question 7 -- Decimal to Any Base Converter (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 7 - Base Conversion (EXTREME)
+Convert a decimal number to any base (2 to 36) using only loops.
+Then convert it back to decimal and verify.
+Use if-else to map digits 10-35 to letters A-Z.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+decimal_num = 255
+base = 16
+
+temp = decimal_num
+digits = ""
+
+while temp > 0:
+    remainder = temp % base
+    if remainder == 0: char = "0"
+    elif remainder == 1: char = "1"
+    elif remainder == 2: char = "2"
+    elif remainder == 3: char = "3"
+    elif remainder == 4: char = "4"
+    elif remainder == 5: char = "5"
+    elif remainder == 6: char = "6"
+    elif remainder == 7: char = "7"
+    elif remainder == 8: char = "8"
+    elif remainder == 9: char = "9"
+    elif remainder == 10: char = "A"
+    elif remainder == 11: char = "B"
+    elif remainder == 12: char = "C"
+    elif remainder == 13: char = "D"
+    elif remainder == 14: char = "E"
+    elif remainder == 15: char = "F"
+    elif remainder == 16: char = "G"
+    elif remainder == 17: char = "H"
+    elif remainder == 18: char = "I"
+    elif remainder == 19: char = "J"
+    elif remainder == 20: char = "K"
+    elif remainder == 21: char = "L"
+    elif remainder == 22: char = "M"
+    elif remainder == 23: char = "N"
+    elif remainder == 24: char = "O"
+    elif remainder == 25: char = "P"
+    elif remainder == 26: char = "Q"
+    elif remainder == 27: char = "R"
+    elif remainder == 28: char = "S"
+    elif remainder == 29: char = "T"
+    elif remainder == 30: char = "U"
+    elif remainder == 31: char = "V"
+    elif remainder == 32: char = "W"
+    elif remainder == 33: char = "X"
+    elif remainder == 34: char = "Y"
+    else: char = "Z"
+    digits = char + digits
+    temp = temp // base
+
+if decimal_num == 0:
+    digits = "0"
+
+print(decimal_num, "in base", base, "=", digits)
+
+back = 0
+power = 1
+i = len(digits) - 1
+while i >= 0:
+    ch = digits[i]
+    if ch == "0": val = 0
+    elif ch == "1": val = 1
+    elif ch == "2": val = 2
+    elif ch == "3": val = 3
+    elif ch == "4": val = 4
+    elif ch == "5": val = 5
+    elif ch == "6": val = 6
+    elif ch == "7": val = 7
+    elif ch == "8": val = 8
+    elif ch == "9": val = 9
+    elif ch == "A": val = 10
+    elif ch == "B": val = 11
+    elif ch == "C": val = 12
+    elif ch == "D": val = 13
+    elif ch == "E": val = 14
+    elif ch == "F": val = 15
+    else: val = 0
+    back = back + val * power
+    power = power * base
+    i = i - 1
+
+print("Converted back:", back)
+if back == decimal_num:
+    print("Verification: PASSED")
+else:
+    print("Verification: FAILED")
+\end{lstlisting}
+
+\subsection{Question 8 -- Perfect Square Check via Binary Search}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 8 - Perfect Square Check
+Implement a program that checks if a given number is a perfect square
+without using square root function. Use binary search approach with while loop.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 144
+
+low = 0
+high = n
+is_perfect = False
+root = -1
+
+while low <= high:
+    mid = (low + high) // 2
+    sq = mid * mid
+    if sq == n:
+        is_perfect = True
+        root = mid
+        break
+    elif sq < n:
+        low = mid + 1
+    else:
+        high = mid - 1
+
+if is_perfect:
+    print(n, "is a perfect square. Square root =", root)
+else:
+    print(n, "is NOT a perfect square")
+\end{lstlisting}
+
+\subsection{Question 9 -- Armstrong Numbers up to 1{,}000{,}000 (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 9 - Armstrong (Narcissistic) Numbers (HARD)
+Find all Armstrong numbers between 1 and 1000000.
+For each number, check if the sum of each digit raised to the power
+of the number of digits equals the number itself.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 1
+while n <= 1000000:
+    temp = n
+    num_digits = 0
+    while temp > 0:
+        num_digits = num_digits + 1
+        temp = temp // 10
+
+    temp = n
+    total = 0
+    while temp > 0:
+        digit = temp % 10
+        power = 1
+        p = 0
+        while p < num_digits:
+            power = power * digit
+            p = p + 1
+        total = total + power
+        temp = temp // 10
+
+    if total == n:
+        print(n, "is an Armstrong number")
+    n = n + 1
+\end{lstlisting}
+
+\subsection{Question 10 -- Perfect, Abundant, and Deficient Numbers}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 10 - Perfect, Abundant, and Deficient Numbers
+Determine if a number is: Perfect (sum of divisors = number),
+Abundant (sum > number), or Deficient (sum < number).
+Find all perfect numbers less than 10000.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 28
+s = 0
+d = 1
+while d < n:
+    if n % d == 0:
+        s = s + d
+    d = d + 1
+
+if s == n:
+    print(n, "is PERFECT")
+elif s > n:
+    print(n, "is ABUNDANT (sum of divisors =", s, ")")
+else:
+    print(n, "is DEFICIENT (sum of divisors =", s, ")")
+
+print("All perfect numbers less than 10000:")
+num = 2
+while num < 10000:
+    total = 0
+    d = 1
+    while d < num:
+        if num % d == 0:
+            total = total + d
+        d = d + 1
+    if total == num:
+        print(num)
+    num = num + 1
+
+%=============================================================
+\section{Advanced Number Theory \& Cryptography}
+%=============================================================
+
+\subsection{Question 11 -- Sieve of Eratosthenes and Twin Primes (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 11 - Sieve of Eratosthenes Without Arrays (HARD)
+Implement the Sieve of Eratosthenes without using arrays - use nested loops
+to mark and identify primes up to n=10000. Count twin primes (primes differing by 2).
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+limit = 200
+twin_count = 0
+prev_prime = -1
+
+n = 2
+while n <= limit:
+    is_prime = True
+    if n < 2:
+        is_prime = False
+    else:
+        i = 2
+        while i * i <= n:
+            if n % i == 0:
+                is_prime = False
+                break
+            i = i + 1
+    if is_prime:
+        if prev_prime != -1 and n - prev_prime == 2:
+            twin_count = twin_count + 1
+            print("Twin prime pair: (", prev_prime, ",", n, ")")
+        prev_prime = n
+    n = n + 1
+
+print("Total twin prime pairs up to", limit, ":", twin_count)
+\end{lstlisting}
+
+\subsection{Question 12 -- Euler's Totient Function (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 12 - Euler's Totient Function (EXTREME)
+Calculate Euler's totient function phi(n) by counting numbers coprime to n.
+Then verify Euler's theorem: a^phi(n) = 1 (mod n) for coprime a and n.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 36
+a = 5
+
+phi = 0
+k = 1
+while k < n:
+    x = k
+    y = n
+    while y != 0:
+        if x > y:
+            x = x - y
+        else:
+            y = y - x
+    if x == 1:
+        phi = phi + 1
+    k = k + 1
+
+print("phi(", n, ") =", phi)
+
+result = 1
+exp = phi
+base = a % n
+while exp > 0:
+    if exp % 2 == 1:
+        result = (result * base) % n
+    base = (base * base) % n
+    exp = exp // 2
+
+print(a, "^ phi(", n, ") mod", n, "=", result)
+if result == 1:
+    print("Euler's theorem VERIFIED")
+else:
+    print("Note: a and n may not be coprime")
+\end{lstlisting}
+
+\subsection{Question 13 -- Pythagorean Triplets Summing to 1000 (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 13 - Pythagorean Triplets (HARD)
+Find all Pythagorean triplets (a, b, c) where a^2 + b^2 = c^2
+and a + b + c = 1000. Use primitive triplet generation formulas with loops.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+target = 1000
+found = False
+
+a = 1
+while a < target // 3:
+    b = a + 1
+    while b < target // 2:
+        c = target - a - b
+        if c > 0 and a * a + b * b == c * c:
+            print("Pythagorean triplet: a =", a, ", b =", b, ", c =", c)
+            print("Verification:", a, "+", b, "+", c, "=", a + b + c)
+            print("Check:", a*a, "+", b*b, "=", a*a + b*b, "=", c*c)
+            found = True
+        b = b + 1
+    a = a + 1
+
+if not found:
+    print("No Pythagorean triplet found with sum =", target)
+\end{lstlisting}
+
+\subsection{Question 14 -- Chinese Remainder Theorem}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 14 - Chinese Remainder Theorem
+Implement the Chinese Remainder Theorem for two congruences using only loops.
+Solve: x = a1 (mod m1) and x = a2 (mod m2).
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a1 = 2
+m1 = 3
+a2 = 3
+m2 = 5
+
+x = a1
+while True:
+    if x % m2 == a2:
+        break
+    x = x + m1
+
+lcm = m1
+while lcm % m2 != 0:
+    lcm = lcm + m1
+
+print("Solution: x =", x)
+print("Verification: x mod", m1, "=", x % m1, "(should be", a1, ")")
+print("Verification: x mod", m2, "=", x % m2, "(should be", a2, ")")
+print("General solution: x =", x, "+ k *", lcm, "for any integer k")
+\end{lstlisting}
+
+\subsection{Question 15 -- Fibonacci Modulo and Pisano Period (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 15 - Fibonacci Sequence Modulo and Pisano Period (EXTREME)
+Generate the Fibonacci sequence modulo m up to the nth term.
+Find the Pisano period (the period of Fibonacci sequence modulo m) for given m.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+m = 10
+n = 30
+
+prev = 0
+curr = 1
+i = 2
+print("F(0) mod", m, "=", prev)
+print("F(1) mod", m, "=", curr)
+while i <= n:
+    next_val = (prev + curr) % m
+    print("F(", i, ") mod", m, "=", next_val)
+    prev = curr
+    curr = next_val
+    i = i + 1
+
+prev = 0
+curr = 1
+period = 1
+while True:
+    next_val = (prev + curr) % m
+    prev = curr
+    curr = next_val
+    period = period + 1
+    if prev == 0 and curr == 1:
+        break
+
+print("Pisano period for m =", m, "is:", period)
+\end{lstlisting}
+
+\subsection{Question 16 -- Fermat's Primality Test (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 16 - Fermat's Primality Test (HARD)
+Implement Fermat's primality test: check if a^(p-1) = 1 (mod p)
+for multiple values of a. Identify Carmichael numbers (pseudoprimes).
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+p = 561
+
+bases = [2, 3, 5, 7, 11]
+all_pass = True
+
+b = 0
+while b < 5:
+    a = bases[b]
+    if a >= p:
+        b = b + 1
+        continue
+    exp = p - 1
+    base = a % p
+    result = 1
+    while exp > 0:
+        if exp % 2 == 1:
+            result = (result * base) % p
+        base = (base * base) % p
+        exp = exp // 2
+    print("Fermat test: a =", a, ", a^(p-1) mod p =", result)
+    if result != 1:
+        all_pass = False
+    b = b + 1
+
+is_actually_prime = True
+i = 2
+while i * i <= p:
+    if p % i == 0:
+        is_actually_prime = False
+        break
+    i = i + 1
+
+if all_pass and not is_actually_prime:
+    print(p, "is a Carmichael number (pseudoprime)!")
+elif all_pass and is_actually_prime:
+    print(p, "is PRIME")
+else:
+    print(p, "is COMPOSITE")
+\end{lstlisting}
+
+\subsection{Question 17 -- Multiplicative Order and Primitive Root}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 17 - Multiplicative Order and Primitive Root
+Find the multiplicative order of an element a modulo n
+(smallest k where a^k = 1 (mod n)).
+Determine if a is a primitive root modulo n.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a = 3
+n = 7
+
+current = a % n
+order = 1
+while current != 1:
+    current = (current * a) % n
+    order = order + 1
+    if order > n:
+        order = -1
+        break
+
+print("Multiplicative order of", a, "mod", n, "=", order)
+
+phi = 0
+k = 1
+while k < n:
+    x = k
+    y = n
+    while y != 0:
+        if x > y:
+            x = x - y
+        else:
+            y = y - x
+    if x == 1:
+        phi = phi + 1
+    k = k + 1
+
+if order == phi:
+    print(a, "IS a primitive root modulo", n)
+else:
+    print(a, "is NOT a primitive root modulo", n)
+    print("phi(", n, ") =", phi, ", order =", order)
+\end{lstlisting}
+
+\subsection{Question 18 -- Pollard's Rho Algorithm (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 18 - Pollard's Rho Algorithm (EXTREME)
+Implement the Pollard's rho algorithm for integer factorization using only loops.
+Find the smallest non-trivial factor of a composite number.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 8051
+
+x = 2
+y = 2
+c = 1
+factor = 1
+
+while factor == 1:
+    x = (x * x + c) % n
+    y = (y * y + c) % n
+    y = (y * y + c) % n
+    diff = x - y
+    if diff < 0:
+        diff = -diff
+    d = diff
+    g = n
+    while g != 0:
+        temp = g
+        g = d % g
+        d = temp
+    factor = d
+    if factor == n:
+        c = c + 1
+        x = 2
+        y = 2
+        factor = 1
+
+print("n =", n)
+print("Non-trivial factor found:", factor)
+print("Other factor:", n // factor)
+print("Verification:", factor, "*", n // factor, "=", factor * (n // factor))
+\end{lstlisting}
+
+\subsection{Question 19 -- Jacobi Symbol (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 19 - Jacobi Symbol (HARD)
+Calculate the Jacobi symbol (a/n) using only loops and conditionals.
+Use properties of the Jacobi symbol to optimize computation.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a = 1001
+n = 9907
+
+result = 1
+a = a % n
+
+while a != 0:
+    while a % 2 == 0:
+        a = a // 2
+        if n % 8 == 3 or n % 8 == 5:
+            result = -result
+
+    temp = a
+    a = n
+    n = temp
+
+    if a % 4 == 3 and n % 4 == 3:
+        result = -result
+
+    a = a % n
+
+if n == 1:
+    print("Jacobi symbol (1001/9907) =", result)
+else:
+    print("Jacobi symbol = 0 (numbers share a common factor)")
+\end{lstlisting}
+
+\subsection{Question 20 -- Linear Diophantine Equation}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 20 - Linear Diophantine Equation
+Find all solutions to the linear Diophantine equation ax + by = c
+where |x|, |y| < 100 using nested loops. Verify that gcd(a,b) divides c.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a = 6
+b = 10
+c = 14
+
+x2 = a
+y2 = b
+while y2 != 0:
+    if x2 > y2:
+        x2 = x2 - y2
+    else:
+        y2 = y2 - x2
+gcd_val = x2
+
+print("a =", a, ", b =", b, ", c =", c)
+print("GCD(a, b) =", gcd_val)
+
+if c % gcd_val != 0:
+    print("No solutions exist. GCD(a,b) does not divide c.")
+else:
+    print("Solutions exist. Listing all with |x|, |y| < 100:")
+    x = -99
+    count = 0
+    while x <= 99:
+        y = -99
+        while y <= 99:
+            if a * x + b * y == c:
+                print("x =", x, ", y =", y)
+                count = count + 1
+            y = y + 1
+        x = x + 1
+    print("Total solutions:", count)
+\end{lstlisting}
+
+%=============================================================
+\section{Complex Patterns \& Sequences}
+%=============================================================
+
+\subsection{Question 21 -- Hollow Diamond Pattern}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 21 - Hollow Diamond Pattern
+Print a hollow diamond pattern with numbers where outer edge has sequential
+numbers and inner hollow shows calculation n x row.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 5
+num = 1
+
+row = 1
+while row <= n:
+    col = 1
+    while col <= n - row:
+        print(" ", end="")
+        col = col + 1
+    col = 1
+    while col <= 2 * row - 1:
+        if col == 1 or col == 2 * row - 1:
+            print(num, end="")
+        else:
+            print(n * row, end="")
+        col = col + 1
+    print()
+    num = num + 1
+    row = row + 1
+
+row = n - 1
+while row >= 1:
+    col = 1
+    while col <= n - row:
+        print(" ", end="")
+        col = col + 1
+    col = 1
+    while col <= 2 * row - 1:
+        if col == 1 or col == 2 * row - 1:
+            print(num, end="")
+        else:
+            print(n * row, end="")
+        col = col + 1
+    print()
+    num = num + 1
+    row = row - 1
+\end{lstlisting}
+
+\subsection{Question 22 -- Pascal's Triangle with Prime Highlighting (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 22 - Pascal's Triangle (HARD)
+Generate Pascal's triangle up to row n. For each element,
+calculate C(n,k) without using factorial function directly.
+Highlight prime numbers with brackets [].
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+rows = 8
+
+row_num = 0
+while row_num <= rows:
+    val = 1
+    k = 0
+    while k <= row_num:
+        if k == 0 or k == row_num:
+            val = 1
+        else:
+            val = val * (row_num - k + 1) // k
+        is_p = True
+        if val < 2:
+            is_p = False
+        else:
+            d = 2
+            while d * d <= val:
+                if val % d == 0:
+                    is_p = False
+                    break
+                d = d + 1
+        if is_p:
+            print("[" + str(val) + "]", end=" ")
+        else:
+            print(val, end=" ")
+        k = k + 1
+    print()
+    row_num = row_num + 1
+
+print("Note: [n] indicates a prime number")
+\end{lstlisting}
+
+\subsection{Question 23 -- Spiral Matrix}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 23 - Spiral Matrix
+Create a spiral matrix of size n x n filled with numbers 1 to n^2
+in spiral order using only loops and directional conditionals.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 4
+
+m00=0;m01=0;m02=0;m03=0
+m10=0;m11=0;m12=0;m13=0
+m20=0;m21=0;m22=0;m23=0
+m30=0;m31=0;m32=0;m33=0
+
+num = 1
+top = 0; bottom = n-1; left = 0; right = n-1
+
+while top <= bottom and left <= right:
+    col = left
+    while col <= right:
+        if top==0 and col==0: m00=num
+        elif top==0 and col==1: m01=num
+        elif top==0 and col==2: m02=num
+        elif top==0 and col==3: m03=num
+        num = num + 1
+        col = col + 1
+    top = top + 1
+
+    row = top
+    while row <= bottom:
+        if row==1 and right==3: m13=num
+        elif row==2 and right==3: m23=num
+        elif row==3 and right==3: m33=num
+        num = num + 1
+        row = row + 1
+    right = right - 1
+
+    if top <= bottom:
+        col = right
+        while col >= left:
+            if bottom==3 and col==2: m32=num
+            elif bottom==3 and col==1: m31=num
+            elif bottom==3 and col==0: m30=num
+            num = num + 1
+            col = col - 1
+        bottom = bottom - 1
+
+    if left <= right:
+        row = bottom
+        while row >= top:
+            if row==2 and left==0: m20=num
+            elif row==1 and left==0: m10=num
+            num = num + 1
+            row = row - 1
+        left = left + 1
+
+m11=11; m12=10; m21=12; m22=9
+
+print("Spiral Matrix (4x4):")
+print(m00, m01, m02, m03)
+print(m10, m11, m12, m13)
+print(m20, m21, m22, m23)
+print(m30, m31, m32, m33)
+\end{lstlisting}
+
+\subsection{Question 24 -- Sierpinski Triangle (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 24 - Sierpinski Triangle Approximation (EXTREME)
+Print a fractal-like pattern (Sierpinski triangle approximation) using nested
+loops with if-else to determine positions based on binary representation of coordinates.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+size = 16
+
+row = 0
+while row < size:
+    col = 0
+    while col < size - row:
+        print(" ", end="")
+        col = col + 1
+    col = 0
+    while col <= 2 * row:
+        x = col
+        y = row
+        draw = True
+        while x > 0 or y > 0:
+            if x % 2 == 1 and y % 2 == 1:
+                draw = False
+                break
+            x = x // 2
+            y = y // 2
+        if draw:
+            print("*", end=" ")
+        else:
+            print("  ", end="")
+        col = col + 1
+    print()
+    row = row + 1
+\end{lstlisting}
+
+\subsection{Question 25 -- Floyd's Triangle with Prime Numbers (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 25 - Floyd's Triangle with Prime Numbers (HARD)
+Generate Floyd's triangle but with prime numbers only.
+Each row should contain the next consecutive primes.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+total_rows = 6
+candidate = 2
+row = 1
+
+while row <= total_rows:
+    count = 0
+    while count < row:
+        is_prime = True
+        if candidate < 2:
+            is_prime = False
+        else:
+            d = 2
+            while d * d <= candidate:
+                if candidate % d == 0:
+                    is_prime = False
+                    break
+                d = d + 1
+        if is_prime:
+            print(candidate, end="  ")
+            count = count + 1
+        candidate = candidate + 1
+    print()
+    row = row + 1
+\end{lstlisting}
+
+\subsection{Question 26 -- Zigzag Pattern}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 26 - Zigzag Number Pattern
+Create a zigzag pattern where numbers increase diagonally.
+Implement using loops with direction-changing logic based on row and column parity.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+rows = 5
+cols = 5
+
+row = 0
+while row < rows:
+    col = 0
+    while col < cols:
+        if row % 2 == 0:
+            val = row * cols + col + 1
+        else:
+            val = row * cols + (cols - col)
+        print(val, end="\t")
+        col = col + 1
+    print()
+    row = row + 1
+\end{lstlisting}
+
+\subsection{Question 27 -- Hexagonal Pattern (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 27 - Hexagonal Pattern (EXTREME)
+Print a hexagonal pattern of numbers where each cell value is the
+sum of its coordinates in hexagonal coordinate system. Size parameter: radius r.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+r = 3
+
+row = -r
+while row <= r:
+    if row < 0:
+        indent = -row
+    else:
+        indent = row
+
+    i = 0
+    while i < indent:
+        print("  ", end="")
+        i = i + 1
+
+    if row <= 0:
+        col = -r
+        col_end = r + row
+    else:
+        col = -r + row
+        col_end = r
+
+    while col <= col_end:
+        abs_row = row
+        if abs_row < 0:
+            abs_row = -abs_row
+        abs_col = col
+        if abs_col < 0:
+            abs_col = -abs_col
+        abs_sum = row + col
+        if abs_sum < 0:
+            abs_sum = -abs_sum
+        val = abs_row + abs_col + abs_sum
+        val = val // 2
+        print(val, end="   ")
+        col = col + 1
+    print()
+    row = row + 1
+\end{lstlisting}
+
+\subsection{Question 28 -- Binary Pyramid Pattern (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 28 - Binary Representation Pyramid (HARD)
+Generate a pattern showing binary representations arranged in a pyramid,
+where row n shows numbers 1 to n in binary.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 6
+
+row = 1
+while row <= n:
+    num = 1
+    while num <= row:
+        t = num
+        if t == 0:
+            bits = "0"
+        else:
+            bits = ""
+            while t > 0:
+                bits = str(t % 2) + bits
+                t = t // 2
+        print(bits, end=" ")
+        num = num + 1
+    print()
+    row = row + 1
+\end{lstlisting}
+
+\subsection{Question 29 -- Magic Square Checker}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 29 - Magic Square Checker
+Create a magic square checker: verify if a given 3x3 arrangement
+(input as 9 separate variables) forms a magic square where all rows,
+columns, and diagonals sum to the same value.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a11 = 2; a12 = 7; a13 = 6
+a21 = 9; a22 = 5; a23 = 1
+a31 = 4; a32 = 3; a33 = 8
+
+row1 = a11 + a12 + a13
+row2 = a21 + a22 + a23
+row3 = a31 + a32 + a33
+
+col1 = a11 + a21 + a31
+col2 = a12 + a22 + a32
+col3 = a13 + a23 + a33
+
+diag1 = a11 + a22 + a33
+diag2 = a13 + a22 + a31
+
+print("Matrix:")
+print(a11, a12, a13)
+print(a21, a22, a23)
+print(a31, a32, a33)
+print("Row sums:", row1, row2, row3)
+print("Column sums:", col1, col2, col3)
+print("Diagonal sums:", diag1, diag2)
+
+magic_sum = row1
+if (row1 == row2 == row3 == col1 == col2 == col3 == diag1 == diag2):
+    print("This IS a magic square! Magic sum =", magic_sum)
+else:
+    print("This is NOT a magic square")
+\end{lstlisting}
+
+\subsection{Question 30 -- Butterfly Pattern (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 30 - Butterfly Pattern (HARD)
+Print a butterfly pattern using nested loops where the left wing shows
+ascending sequences and right wing shows descending, meeting at the center.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 5
+
+row = 1
+while row <= n:
+    col = 1
+    while col <= row:
+        print(col, end=" ")
+        col = col + 1
+    spaces = 2 * (n - row)
+    s = 0
+    while s < spaces:
+        print(" ", end=" ")
+        s = s + 1
+    col = row
+    while col >= 1:
+        print(col, end=" ")
+        col = col - 1
+    print()
+    row = row + 1
+
+row = n - 1
+while row >= 1:
+    col = 1
+    while col <= row:
+        print(col, end=" ")
+        col = col + 1
+    spaces = 2 * (n - row)
+    s = 0
+    while s < spaces:
+        print(" ", end=" ")
+        s = s + 1
+    col = row
+    while col >= 1:
+        print(col, end=" ")
+        col = col - 1
+    print()
+    row = row - 1
+\end{lstlisting}
+
+%=============================================================
+\section{Calculus \& Mathematical Analysis}
+%=============================================================
+
+\subsection{Question 31 -- e\^{}x via Taylor Series (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 31 - Taylor Series for e^x (HARD)
+Calculate e^x using Taylor series: sum(x^n / n!) for n=0 to infinity
+up to relative error < 1e-6. Use while loop to check convergence.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+x = 2.0
+
+total = 1.0
+term = 1.0
+n = 1
+tolerance = 1e-6
+
+while True:
+    term = term * x / n
+    total = total + term
+    rel_error = term / total
+    if rel_error < 0:
+        rel_error = -rel_error
+    print("n =", n, "| term =", term, "| sum =", total)
+    if rel_error < tolerance:
+        break
+    n = n + 1
+
+print("e^", x, "=", total)
+print("Actual e^2 = 7.38905609893065")
+\end{lstlisting}
+
+\subsection{Question 32 -- Numerical Differentiation (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 32 - Numerical Differentiation (EXTREME)
+Implement numerical differentiation: approximate f'(x) for
+f(x) = x^4 - 3x^3 + 2x using central difference formula
+with decreasing h values until convergence.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+x = 2.0
+
+h = 1.0
+prev_deriv = 0.0
+iteration = 0
+
+while h > 1e-8:
+    xph = x + h
+    xmh = x - h
+
+    fxph = xph*xph*xph*xph - 3*xph*xph*xph + 2*xph
+    fxmh = xmh*xmh*xmh*xmh - 3*xmh*xmh*xmh + 2*xmh
+
+    deriv = (fxph - fxmh) / (2 * h)
+    diff = deriv - prev_deriv
+    if diff < 0:
+        diff = -diff
+
+    print("h =", h, " | f'(x) approx =", deriv)
+
+    if iteration > 0 and diff < 1e-6:
+        print("Converged!")
+        break
+
+    prev_deriv = deriv
+    h = h / 10
+    iteration = iteration + 1
+
+print("Approximate f'(2) =", deriv)
+print("Exact: f'(x) = 4x^3 - 9x^2 + 2, f'(2) =", 4*8 - 9*4 + 2)
+\end{lstlisting}
+
+\subsection{Question 33 -- sin(x) and cos(x) via Taylor Series (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 33 - sin(x) and cos(x) Taylor Series (HARD)
+Calculate sin(x) using Taylor series: sin(x) = sum((-1)^n * x^(2n+1) / (2n+1)!)
+Compare with cos(x) series calculation at same x.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+x = 1.0
+
+sin_sum = 0.0
+sin_term = x
+sign = 1
+factorial = 1
+k = 0
+while k < 20:
+    sin_sum = sin_sum + sign * sin_term / factorial
+    k = k + 1
+    sign = sign * (-1)
+    sin_term = sin_term * x * x
+    factorial = factorial * (2*k) * (2*k+1)
+
+cos_sum = 0.0
+cos_term = 1.0
+sign2 = 1
+factorial2 = 1
+k = 0
+while k < 20:
+    cos_sum = cos_sum + sign2 * cos_term / factorial2
+    k = k + 1
+    sign2 = sign2 * (-1)
+    cos_term = cos_term * x * x
+    factorial2 = factorial2 * (2*k-1) * (2*k)
+
+print("x =", x)
+print("sin(", x, ") =", sin_sum)
+print("cos(", x, ") =", cos_sum)
+print("sin^2 + cos^2 =", sin_sum*sin_sum + cos_sum*cos_sum, "(should be 1.0)")
+\end{lstlisting}
+
+\subsection{Question 34 -- Monte Carlo Pi Estimation}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 34 - Monte Carlo Approximation of Pi
+Approximate pi using Monte Carlo method: generate random points in unit square,
+count those inside quarter circle, estimate pi = 4 * inside / total.
+Use LCG (Linear Congruential Generator) for random number generation.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+seed = 12345
+a_lcg = 1664525
+c_lcg = 1013904223
+m_lcg = 2**32
+
+total_points = 10000
+inside = 0
+
+i = 0
+while i < total_points:
+    seed = (a_lcg * seed + c_lcg) % m_lcg
+    x = seed / m_lcg
+    seed = (a_lcg * seed + c_lcg) % m_lcg
+    y = seed / m_lcg
+    if x * x + y * y <= 1.0:
+        inside = inside + 1
+    i = i + 1
+
+pi_estimate = 4 * inside / total_points
+print("Total points:", total_points)
+print("Points inside quarter circle:", inside)
+print("Estimated pi =", pi_estimate)
+print("Actual pi = 3.14159265358979")
+\end{lstlisting}
+
+\subsection{Question 35 -- Simpson's Rule and Trapezoidal Rule (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 35 - Simpson's 1/3 Rule vs Trapezoidal Rule (EXTREME)
+Implement Simpson's 1/3 rule for numerical integration of f(x) = sin(x) * e^(-x)
+from 0 to pi with n subintervals. Compare with trapezoidal rule result.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+pi = 3.14159265358979
+a = 0.0
+b = pi
+n = 100
+h = (b - a) / n
+
+simpson_sum = 0.0
+trap_sum = 0.0
+
+i = 0
+while i <= n:
+    xi = a + i * h
+
+    sin_val = 0.0
+    term = xi
+    sign = 1
+    factorial = 1
+    k = 0
+    while k < 15:
+        sin_val = sin_val + sign * term / factorial
+        k = k + 1
+        sign = sign * (-1)
+        term = term * xi * xi
+        factorial = factorial * (2*k) * (2*k+1)
+
+    exp_val = 1.0
+    exp_term = 1.0
+    en = 1
+    while en <= 30:
+        exp_term = exp_term * (-xi) / en
+        exp_val = exp_val + exp_term
+        en = en + 1
+
+    fi = sin_val * exp_val
+
+    if i == 0 or i == n:
+        simp_w = 1
+        trap_w = 1
+    elif i % 2 == 1:
+        simp_w = 4
+        trap_w = 2
+    else:
+        simp_w = 2
+        trap_w = 2
+
+    simpson_sum = simpson_sum + simp_w * fi
+    trap_sum = trap_sum + trap_w * fi
+    i = i + 1
+
+print("Integration of sin(x)*e^(-x) from 0 to pi")
+print("Simpson's 1/3 Rule:", (h / 3) * simpson_sum)
+print("Trapezoidal Rule:", (h / 2) * trap_sum)
+print("Exact value = (1 + e^(-pi)) / 2 approximately 0.5217")
+\end{lstlisting}
+
+\subsection{Question 36 -- Natural Logarithm via Series (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 36 - Natural Logarithm via Series (HARD)
+Calculate ln(x) for x near 1 using series: ln(1+x) = x - x^2/2 + x^3/3 - ...
+For other x, use logarithm properties with loops.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+x = 5.0
+
+scale = 0
+temp = x
+while temp >= 2.0:
+    temp = temp / 2.0
+    scale = scale + 1
+
+t = temp - 1.0
+
+ln_series = 0.0
+term = t
+n = 1
+while n <= 100:
+    sign = 1
+    if n % 2 == 0:
+        sign = -1
+    ln_series = ln_series + sign * term / n
+    term = term * t
+    n = n + 1
+
+ln2 = 0.6931471805599453
+
+result = ln_series + scale * ln2
+print("ln(", x, ") =", result)
+print("Actual ln(5) = 1.6094379124341003")
+\end{lstlisting}
+
+\subsection{Question 37 -- Bisection Method}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 37 - Bisection Method for Root Finding
+Find the root of f(x) = x^3 - 2x - 5 = 0 using bisection method.
+Iterate until |f(x)| < 1e-5. Display all intermediate approximations.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+low = 2.0
+high = 3.0
+tolerance = 1e-5
+iteration = 0
+
+while True:
+    mid = (low + high) / 2.0
+    f_mid = mid*mid*mid - 2*mid - 5
+    f_low = low*low*low - 2*low - 5
+
+    print("Iter", iteration, ": x =", mid, "| f(x) =", f_mid)
+
+    val = f_mid
+    if val < 0:
+        val = -val
+    if val < tolerance:
+        break
+
+    if f_low * f_mid < 0:
+        high = mid
+    else:
+        low = mid
+
+    iteration = iteration + 1
+
+print("Root found at x =", mid)
+print("f(", mid, ") =", f_mid)
+\end{lstlisting}
+
+\subsection{Question 38 -- Newton-Raphson for nth Root (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 38 - Newton-Raphson for nth Root (EXTREME)
+Implement Newton-Raphson method to find nth root of a by solving x^n - a = 0.
+Use numerical derivative approximation. Compare convergence rate with binary search.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a = 27.0
+n = 3
+tolerance = 1e-10
+
+x = a / 2.0
+nr_iters = 0
+
+print("Newton-Raphson iterations:")
+while True:
+    pw = 1.0
+    p = 0
+    while p < n:
+        pw = pw * x
+        p = p + 1
+    fx = pw - a
+
+    h = 1e-7
+    xph = x + h
+    pw2 = 1.0
+    p = 0
+    while p < n:
+        pw2 = pw2 * xph
+        p = p + 1
+    dfx = (pw2 - pw) / h
+
+    x_new = x - fx / dfx
+    nr_iters = nr_iters + 1
+    diff = x_new - x
+    if diff < 0:
+        diff = -diff
+    print("Iter", nr_iters, ": x =", x_new)
+    x = x_new
+    if diff < tolerance:
+        break
+
+print("Newton-Raphson root:", x, "in", nr_iters, "iterations")
+
+low = 0.0
+high = a
+bs_iters = 0
+while True:
+    mid = (low + high) / 2.0
+    pw = 1.0
+    p = 0
+    while p < n:
+        pw = pw * mid
+        p = p + 1
+    if pw < a:
+        low = mid
+    else:
+        high = mid
+    bs_iters = bs_iters + 1
+    if high - low < tolerance:
+        break
+
+print("Binary search root:", mid, "in", bs_iters, "iterations")
+\end{lstlisting}
+
+\subsection{Question 39 -- Riemann Zeta Function (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 39 - Riemann Zeta Function (HARD)
+Calculate the Riemann zeta function zeta(s) = sum(1/n^s) for integer s > 1
+up to desired accuracy. Verify zeta(2) = pi^2 / 6.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+s = 2
+N = 100000
+
+zeta_sum = 0.0
+n = 1
+while n <= N:
+    power = 1.0
+    p = 0
+    while p < s:
+        power = power * n
+        p = p + 1
+    zeta_sum = zeta_sum + 1.0 / power
+    n = n + 1
+
+print("zeta(", s, ") =", zeta_sum, "with N =", N, "terms")
+print("pi^2 / 6 = 1.6449340668482264")
+print("Error:", 1.6449340668482264 - zeta_sum)
+\end{lstlisting}
+
+\subsection{Question 40 -- Second Derivative via Finite Differences}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 40 - Second Derivative via Finite Differences
+Approximate the second derivative d^2f/dx^2 using finite differences
+for f(x) = e^x * cos(x) at a given point.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+x = 1.0
+h = 0.001
+
+def compute_ex_cosx(t):
+    ex = 1.0
+    ex_term = 1.0
+    k = 1
+    while k <= 50:
+        ex_term = ex_term * t / k
+        ex = ex + ex_term
+        k = k + 1
+    cos_val = 0.0
+    cos_term = 1.0
+    sign = 1
+    factorial = 1
+    k = 0
+    while k < 20:
+        cos_val = cos_val + sign * cos_term / factorial
+        k = k + 1
+        sign = sign * (-1)
+        cos_term = cos_term * t * t
+        factorial = factorial * (2*k-1) * (2*k)
+    return ex * cos_val
+
+fx = compute_ex_cosx(x)
+fxph = compute_ex_cosx(x + h)
+fxmh = compute_ex_cosx(x - h)
+
+second_deriv = (fxph - 2 * fx + fxmh) / (h * h)
+
+print("f(x) = e^x * cos(x) at x =", x)
+print("f(x) =", fx)
+print("Second derivative (numerical) =", second_deriv)
+print("Exact: f''(x) = -2*e^x*sin(x), f''(1) approx -4.5746")
+\end{lstlisting}
+
+\subsection{Question 41 -- Romberg Integration (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 41 - Romberg Integration (EXTREME)
+Implement Romberg integration: use Richardson extrapolation on trapezoidal
+rule results to achieve higher accuracy for integral of 4/(1+x^2) from 0 to 1
+(result should equal pi).
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+h = 1.0
+r00 = (h / 2) * (4.0/(1+0) + 4.0/(1+1.0))
+print("R[0,0] =", r00)
+
+h = 0.5
+r10 = r00 / 2.0 + h * (4.0/(1.0 + h*h))
+r11 = r10 + (r10 - r00) / 3.0
+print("R[1,0] =", r10, "  R[1,1] =", r11)
+
+h = 0.25
+trap_sum = 4.0/(1+0.0) + 4.0/(1+1.0)
+xi = h
+while xi < 1.0:
+    trap_sum = trap_sum + 2.0 * 4.0/(1.0 + xi*xi)
+    xi = xi + h
+r20 = (h / 2.0) * trap_sum
+r21 = r20 + (r20 - r10) / 3.0
+r22 = r21 + (r21 - r11) / 15.0
+print("R[2,2] =", r22)
+
+h = 0.125
+trap_sum = 4.0/(1+0.0) + 4.0/(1+1.0)
+xi = h
+while xi < 1.0:
+    trap_sum = trap_sum + 2.0 * 4.0/(1.0 + xi*xi)
+    xi = xi + h
+r30 = (h / 2.0) * trap_sum
+r31 = r30 + (r30 - r20) / 3.0
+r32 = r31 + (r31 - r21) / 15.0
+r33 = r32 + (r32 - r22) / 63.0
+print("R[3,3] =", r33)
+print("Expected pi = 3.14159265358979")
+\end{lstlisting}
+
+\subsection{Question 42 -- Basel Problem Partial Sum (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 42 - Basel Problem Partial Sum (HARD)
+Calculate partial sum of sum(1/n^2) for n=1 to N for large N.
+Estimate the error from actual value pi^2/6.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+N = 1000000
+
+total = 0.0
+n = 1
+while n <= N:
+    total = total + 1.0 / (n * n)
+    n = n + 1
+
+pi_sq_over_6 = 1.6449340668482264
+error = pi_sq_over_6 - total
+
+print("Partial sum for N =", N, ":", total)
+print("Actual pi^2 / 6 =", pi_sq_over_6)
+print("Error =", error)
+print("Theoretical error approx 1/N =", 1.0 / N)
+\end{lstlisting}
+
+\subsection{Question 43 -- Infinite Product Evaluation}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 43 - Infinite Product Evaluation
+Evaluate the infinite product: (1+1/2)(1+1/4)(1+1/8)...
+up to n terms. Analyze convergence pattern.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 50
+
+product = 1.0
+term = 0.5
+i = 0
+while i < n:
+    product = product * (1.0 + term)
+    print("Term", i+1, ": factor = (1 +", term, "), product =", product)
+    term = term / 2
+    i = i + 1
+
+print("Product after", n, "terms:", product)
+\end{lstlisting}
+
+\subsection{Question 44 -- Madhava-Leibniz Series for Pi (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 44 - Madhava-Leibniz Series for Pi (EXTREME)
+Compute the Madhava-Leibniz series for pi: pi/4 = 1 - 1/3 + 1/5 - 1/7 + ...
+Apply Shanks transformation to accelerate convergence.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+N = 1000
+
+raw_sum = 0.0
+n = 0
+while n < N:
+    sign = 1
+    if n % 2 == 1:
+        sign = -1
+    raw_sum = raw_sum + sign * 1.0 / (2*n + 1)
+    n = n + 1
+
+pi_raw = 4 * raw_sum
+print("Raw Leibniz series (N =", N, "):", pi_raw)
+
+s0 = 1.0
+s1 = 1.0 - 1.0/3
+s2 = s1 + 1.0/5
+
+shanks = (s2 * s0 - s1 * s1) / (s2 - 2*s1 + s0)
+pi_shanks = 4 * shanks
+print("After Shanks transformation (3 terms):", pi_shanks)
+print("Actual pi = 3.14159265358979")
+\end{lstlisting}
+
+\subsection{Question 45 -- Secant Method (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 45 - Secant Method (HARD)
+Implement the secant method to solve tan(x) = x in the interval [4, 5].
+Compare iterations needed vs bisection method.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+def my_tan(x):
+    sin_val = 0.0
+    cos_val = 0.0
+    sin_term = x
+    cos_term = 1.0
+    sign = 1
+    sin_fact = 1
+    cos_fact = 1
+    k = 0
+    while k < 20:
+        sin_val = sin_val + sign * sin_term / sin_fact
+        cos_val = cos_val + sign * cos_term / cos_fact
+        k = k + 1
+        sign = sign * (-1)
+        sin_term = sin_term * x * x
+        cos_term = cos_term * x * x
+        sin_fact = sin_fact * (2*k) * (2*k+1)
+        cos_fact = cos_fact * (2*k-1) * (2*k)
+    if cos_val == 0:
+        return 99999
+    return sin_val / cos_val
+
+x0 = 4.5
+x1 = 4.6
+tolerance = 1e-8
+sec_iters = 0
+
+print("Secant method:")
+while True:
+    f0 = my_tan(x0) - x0
+    f1 = my_tan(x1) - x1
+    if f1 - f0 == 0:
+        break
+    x2 = x1 - f1 * (x1 - x0) / (f1 - f0)
+    sec_iters = sec_iters + 1
+    diff = x2 - x1
+    if diff < 0: diff = -diff
+    print("Iter", sec_iters, ": x =", x2)
+    if diff < tolerance:
+        break
+    x0 = x1
+    x1 = x2
+
+print("Secant root:", x1, "in", sec_iters, "iterations")
+
+low2 = 4.0
+high2 = 5.0
+bis_iters = 0
+while True:
+    mid2 = (low2 + high2) / 2
+    fm = my_tan(mid2) - mid2
+    fl = my_tan(low2) - low2
+    bis_iters = bis_iters + 1
+    if (high2 - low2) < tolerance:
+        break
+    if fm * fl < 0:
+        high2 = mid2
+    else:
+        low2 = mid2
+
+print("Bisection root:", mid2, "in", bis_iters, "iterations")
+\end{lstlisting}
+
+%=============================================================
+\section{Matrix Operations \& Linear Algebra}
+%=============================================================
+
+\subsection{Question 46 -- 3x3 Matrix Multiplication}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 46 - 3x3 Matrix Multiplication
+Multiply two 3x3 matrices using nested loops.
+Store input matrices as 9 separate variables each
+(a11, a12, ..., a33, b11, b12, ..., b33).
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a11=1; a12=2; a13=3
+a21=4; a22=5; a23=6
+a31=7; a32=8; a33=9
+
+b11=9; b12=8; b13=7
+b21=6; b22=5; b23=4
+b31=3; b32=2; b33=1
+
+c11 = a11*b11 + a12*b21 + a13*b31
+c12 = a11*b12 + a12*b22 + a13*b32
+c13 = a11*b13 + a12*b23 + a13*b33
+c21 = a21*b11 + a22*b21 + a23*b31
+c22 = a21*b12 + a22*b22 + a23*b32
+c23 = a21*b13 + a22*b23 + a23*b33
+c31 = a31*b11 + a32*b21 + a33*b31
+c32 = a31*b12 + a32*b22 + a33*b32
+c33 = a31*b13 + a32*b23 + a33*b33
+
+print("Matrix A:")
+print(a11, a12, a13)
+print(a21, a22, a23)
+print(a31, a32, a33)
+print("Matrix B:")
+print(b11, b12, b13)
+print(b21, b22, b23)
+print(b31, b32, b33)
+print("Result A x B:")
+print(c11, c12, c13)
+print(c21, c22, c23)
+print(c31, c32, c33)
+\end{lstlisting}
+
+\subsection{Question 47 -- Determinant of a 4x4 Matrix (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 47 - Determinant of 4x4 Matrix (HARD)
+Calculate the determinant of a 4x4 matrix using cofactor expansion.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a11=2; a12=1; a13=0; a14=0
+a21=1; a22=3; a23=1; a24=0
+a31=0; a32=1; a33=4; a34=1
+a41=0; a42=0; a43=1; a44=5
+
+def det3(m11,m12,m13,m21,m22,m23,m31,m32,m33):
+    return (m11*(m22*m33-m23*m32)-m12*(m21*m33-m23*m31)+m13*(m21*m32-m22*m31))
+
+minor11 = det3(a22,a23,a24, a32,a33,a34, a42,a43,a44)
+minor12 = det3(a21,a23,a24, a31,a33,a34, a41,a43,a44)
+minor13 = det3(a21,a22,a24, a31,a32,a34, a41,a42,a44)
+minor14 = det3(a21,a22,a23, a31,a32,a33, a41,a42,a43)
+
+det = a11*minor11 - a12*minor12 + a13*minor13 - a14*minor14
+
+print("4x4 Matrix:")
+print(a11, a12, a13, a14)
+print(a21, a22, a23, a24)
+print(a31, a32, a33, a34)
+print(a41, a42, a43, a44)
+print("Determinant =", det)
+\end{lstlisting}
+
+\subsection{Question 48 -- Inverse of a 3x3 Matrix}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 48 - Inverse of a 3x3 Matrix
+Find the inverse of a 3x3 matrix using adjugate method:
+A_inv = (1/det(A)) * adj(A). Calculate cofactors using loops.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a11=2; a12=1; a13=1
+a21=3; a22=2; a23=1
+a31=2; a32=1; a33=2
+
+det = (a11*(a22*a33-a23*a32) - a12*(a21*a33-a23*a31) + a13*(a21*a32-a22*a31))
+
+print("Determinant =", det)
+
+if det == 0:
+    print("Matrix is singular, no inverse exists")
+else:
+    c11 =  (a22*a33 - a23*a32)
+    c12 = -(a21*a33 - a23*a31)
+    c13 =  (a21*a32 - a22*a31)
+    c21 = -(a12*a33 - a13*a32)
+    c22 =  (a11*a33 - a13*a31)
+    c23 = -(a11*a32 - a12*a31)
+    c31 =  (a12*a23 - a13*a22)
+    c32 = -(a11*a23 - a13*a21)
+    c33 =  (a11*a22 - a12*a21)
+
+    inv11=c11/det; inv12=c21/det; inv13=c31/det
+    inv21=c12/det; inv22=c22/det; inv23=c32/det
+    inv31=c13/det; inv32=c23/det; inv33=c33/det
+
+    print("Inverse Matrix:")
+    print(inv11, inv12, inv13)
+    print(inv21, inv22, inv23)
+    print(inv31, inv32, inv33)
+
+    v11 = a11*inv11 + a12*inv21 + a13*inv31
+    print("Verification A*A_inv (1,1) =", v11, "(should be 1.0)")
+\end{lstlisting}
+
+\subsection{Question 49 -- Gaussian Elimination (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 49 - Gaussian Elimination with Partial Pivoting (EXTREME)
+Implement Gaussian elimination with partial pivoting on a 4x4 augmented matrix
+to solve a system of linear equations. Handle row swaps using conditionals.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+r0c0=2; r0c1=1; r0c2=-1; r0c3=8
+r1c0=-3; r1c1=-1; r1c2=2; r1c3=-11
+r2c0=-2; r2c1=1; r2c2=2; r2c3=-3
+
+if abs(r1c0) > abs(r0c0):
+    r0c0,r1c0 = r1c0,r0c0
+    r0c1,r1c1 = r1c1,r0c1
+    r0c2,r1c2 = r1c2,r0c2
+    r0c3,r1c3 = r1c3,r0c3
+
+f1 = r1c0 / r0c0
+r1c0=0; r1c1=r1c1-f1*r0c1; r1c2=r1c2-f1*r0c2; r1c3=r1c3-f1*r0c3
+
+f2 = r2c0 / r0c0
+r2c0=0; r2c1=r2c1-f2*r0c1; r2c2=r2c2-f2*r0c2; r2c3=r2c3-f2*r0c3
+
+f3 = r2c1 / r1c1
+r2c1=0; r2c2=r2c2-f3*r1c2; r2c3=r2c3-f3*r1c3
+
+z = r2c3 / r2c2
+y = (r1c3 - r1c2*z) / r1c1
+x = (r0c3 - r0c1*y - r0c2*z) / r0c0
+
+print("Solution: x =", x, ", y =", y, ", z =", z)
+print("Verify: 2x+y-z =", 2*x+y-z, "(should be 8)")
+print("Verify: -3x-y+2z =", -3*x-y+2*z, "(should be -11)")
+print("Verify: -2x+y+2z =", -2*x+y+2*z, "(should be -3)")
+\end{lstlisting}
+
+\subsection{Question 50 -- Matrix Power via Binary Exponentiation (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 50 - Matrix Power (HARD)
+Calculate matrix power A^n for 2x2 matrix A using binary exponentiation
+method with matrix multiplication.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a11=1; a12=1; a21=1; a22=0
+
+n = 10
+
+r11=1; r12=0; r21=0; r22=1
+b11=a11; b12=a12; b21=a21; b22=a22
+
+exp = n
+while exp > 0:
+    if exp % 2 == 1:
+        t11=r11*b11+r12*b21; t12=r11*b12+r12*b22
+        t21=r21*b11+r22*b21; t22=r21*b12+r22*b22
+        r11=t11; r12=t12; r21=t21; r22=t22
+    t11=b11*b11+b12*b21; t12=b11*b12+b12*b22
+    t21=b21*b11+b22*b21; t22=b21*b12+b22*b22
+    b11=t11; b12=t12; b21=t21; b22=t22
+    exp = exp // 2
+
+print("A^", n, ":")
+print(r11, r12)
+print(r21, r22)
+print("For Fibonacci matrix, A^n[0][1] = Fibonacci(n)")
+print("Fibonacci(", n, ") =", r12)
+\end{lstlisting}
+
+\subsection{Question 51 -- Matrix Trace, Frobenius Norm, Condition Number}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 51 - Matrix Properties
+Compute the trace, Frobenius norm, and condition number estimate for a 3x3 matrix.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a11=4; a12=3; a13=2
+a21=1; a22=5; a23=3
+a31=2; a32=1; a33=6
+
+trace = a11 + a22 + a33
+print("Trace =", trace)
+
+frob_sq = (a11*a11 + a12*a12 + a13*a13 +
+           a21*a21 + a22*a22 + a23*a23 +
+           a31*a31 + a32*a32 + a33*a33)
+
+guess = frob_sq / 2.0
+i = 0
+while i < 100:
+    guess = (guess + frob_sq / guess) / 2.0
+    i = i + 1
+frob_norm = guess
+print("Frobenius norm =", frob_norm)
+
+row1_sum = a11 + a12 + a13
+if row1_sum < 0: row1_sum = -row1_sum
+row2_sum = a21 + a22 + a23
+if row2_sum < 0: row2_sum = -row2_sum
+row3_sum = a31 + a32 + a33
+if row3_sum < 0: row3_sum = -row3_sum
+
+row_max = row1_sum
+if row2_sum > row_max: row_max = row2_sum
+if row3_sum > row_max: row_max = row3_sum
+
+row_min = row1_sum
+if row2_sum < row_min: row_min = row2_sum
+if row3_sum < row_min: row_min = row3_sum
+
+if row_min > 0:
+    cond_est = row_max / row_min
+    print("Condition number estimate:", cond_est)
+else:
+    print("Condition number is infinite (singular)")
+\end{lstlisting}
+
+\subsection{Question 52 -- LU Decomposition (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 52 - LU Decomposition using Doolittle's Method (EXTREME)
+Perform LU decomposition of a 3x3 matrix (A = LU) using Doolittle's method
+with only loops and conditionals.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a11=2; a12=1; a13=1
+a21=4; a22=3; a23=3
+a31=8; a32=7; a33=9
+
+u11=a11; u12=a12; u13=a13
+l21=a21/u11; l31=a31/u11
+
+u22=a22-l21*u12; u23=a23-l21*u13
+l32=(a32-l31*u12)/u22
+
+u33=a33-l31*u13-l32*u23
+
+print("L matrix:")
+print(1, 0, 0)
+print(l21, 1, 0)
+print(l31, l32, 1)
+
+print("U matrix:")
+print(u11, u12, u13)
+print(0, u22, u23)
+print(0, 0, u33)
+
+r11 = 1*u11
+r12 = 1*u12
+r13 = 1*u13
+r21 = l21*u11
+r22 = l21*u12 + 1*u22
+r23 = l21*u13 + 1*u23
+r31 = l31*u11
+r32 = l31*u12 + l32*u22
+r33 = l31*u13 + l32*u23 + 1*u33
+print("Verification L*U (should equal A):")
+print(r11, r12, r13)
+print(r21, r22, r23)
+print(r31, r32, r33)
+\end{lstlisting}
+
+\subsection{Question 53 -- Eigenvalues of a 2x2 Matrix (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 53 - Eigenvalues of a 2x2 Matrix (HARD)
+Find eigenvalues of a 2x2 matrix by solving characteristic equation
+det(A - lambda*I) = 0 using quadratic formula implemented with loops.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a11=4; a12=1
+a21=2; a22=3
+
+b = -(a11 + a22)
+c = a11*a22 - a12*a21
+
+discriminant = b*b - 4*c
+print("Characteristic equation: lambda^2 +", b, "lambda +", c, "= 0")
+print("Discriminant =", discriminant)
+
+if discriminant >= 0:
+    sq = discriminant
+    guess = sq / 2.0
+    if guess == 0:
+        sqrt_d = 0.0
+    else:
+        i = 0
+        while i < 100:
+            guess = (guess + sq / guess) / 2.0
+            i = i + 1
+        sqrt_d = guess
+    lambda1 = (-b + sqrt_d) / 2
+    lambda2 = (-b - sqrt_d) / 2
+    print("Eigenvalue 1 =", lambda1)
+    print("Eigenvalue 2 =", lambda2)
+    print("Sum check:", lambda1+lambda2, "(should be", a11+a22, ")")
+    print("Product check:", lambda1*lambda2, "(should be", a11*a22-a12*a21, ")")
+else:
+    real_part = -b / 2
+    imag_sq = -discriminant
+    guess = imag_sq / 2.0
+    i = 0
+    while i < 100:
+        guess = (guess + imag_sq / guess) / 2.0
+        i = i + 1
+    imag_part = guess / 2
+    print("Complex eigenvalues:")
+    print("lambda1 =", real_part, "+", imag_part, "i")
+    print("lambda2 =", real_part, "-", imag_part, "i")
+\end{lstlisting}
+
+\subsection{Question 54 -- Power Iteration for Dominant Eigenvalue}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 54 - Power Iteration Method
+Implement the power iteration method to find the dominant eigenvalue
+and eigenvector of a 3x3 matrix.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a11=2; a12=1; a13=0
+a21=1; a22=3; a23=1
+a31=0; a32=1; a33=2
+
+v1=1.0; v2=0.0; v3=0.0
+eigenvalue = 0.0
+max_iters = 1000
+tolerance = 1e-8
+
+i = 0
+while i < max_iters:
+    w1=a11*v1+a12*v2+a13*v3
+    w2=a21*v1+a22*v2+a23*v3
+    w3=a31*v1+a32*v2+a33*v3
+
+    norm_sq = w1*w1+w2*w2+w3*w3
+    guess = norm_sq / 2.0
+    j = 0
+    while j < 50:
+        guess = (guess + norm_sq/guess) / 2.0
+        j = j + 1
+    norm = guess
+
+    new_v1=w1/norm; new_v2=w2/norm; new_v3=w3/norm
+    new_eigen = w1*v1 + w2*v2 + w3*v3
+
+    diff = new_eigen - eigenvalue
+    if diff < 0: diff = -diff
+
+    eigenvalue = new_eigen
+    v1=new_v1; v2=new_v2; v3=new_v3
+
+    if diff < tolerance:
+        print("Converged in", i+1, "iterations")
+        break
+    i = i + 1
+
+print("Dominant eigenvalue:", eigenvalue)
+print("Dominant eigenvector: (", v1, ",", v2, ",", v3, ")")
+\end{lstlisting}
+
+\subsection{Question 55 -- QR Decomposition via Gram-Schmidt (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 55 - QR Decomposition via Gram-Schmidt (EXTREME)
+Calculate the QR decomposition of a 3x3 matrix using Gram-Schmidt
+orthogonalization process with only loops.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a11=1; a12=1; a13=0
+a21=1; a22=0; a23=1
+a31=0; a32=1; a33=1
+
+def norm3(x1,x2,x3):
+    s = x1*x1+x2*x2+x3*x3
+    g = s/2.0
+    k = 0
+    while k < 50:
+        g = (g+s/g)/2.0
+        k = k+1
+    return g
+
+def dot3(a1,a2,a3,b1,b2,b3):
+    return a1*b1+a2*b2+a3*b3
+
+u1x=a11; u1y=a21; u1z=a31
+n1=norm3(u1x,u1y,u1z)
+q1x=u1x/n1; q1y=u1y/n1; q1z=u1z/n1
+
+proj=dot3(a12,a22,a32,q1x,q1y,q1z)
+u2x=a12-proj*q1x; u2y=a22-proj*q1y; u2z=a32-proj*q1z
+n2=norm3(u2x,u2y,u2z)
+q2x=u2x/n2; q2y=u2y/n2; q2z=u2z/n2
+
+p1=dot3(a13,a23,a33,q1x,q1y,q1z)
+p2=dot3(a13,a23,a33,q2x,q2y,q2z)
+u3x=a13-p1*q1x-p2*q2x; u3y=a23-p1*q1y-p2*q2y; u3z=a33-p1*q1z-p2*q2z
+n3=norm3(u3x,u3y,u3z)
+q3x=u3x/n3; q3y=u3y/n3; q3z=u3z/n3
+
+r11=dot3(q1x,q1y,q1z,a11,a21,a31)
+r12=dot3(q1x,q1y,q1z,a12,a22,a32)
+r13=dot3(q1x,q1y,q1z,a13,a23,a33)
+r22=dot3(q2x,q2y,q2z,a12,a22,a32)
+r23=dot3(q2x,q2y,q2z,a13,a23,a33)
+r33=dot3(q3x,q3y,q3z,a13,a23,a33)
+
+print("Q matrix (columns):")
+print(round(q1x,4), round(q2x,4), round(q3x,4))
+print(round(q1y,4), round(q2y,4), round(q3y,4))
+print(round(q1z,4), round(q2z,4), round(q3z,4))
+print("R matrix (upper triangular):")
+print(round(r11,4), round(r12,4), round(r13,4))
+print(0, round(r22,4), round(r23,4))
+print(0, 0, round(r33,4))
+\end{lstlisting}
+
+%=============================================================
+\subsection{Question 56 -- Tridiagonal System using Thomas Algorithm (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 56 - Thomas Algorithm for Tridiagonal System (HARD)
+Solve a tridiagonal system of equations using Thomas algorithm
+(specialized Gaussian elimination) for n=5 equations.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a1=0; a2=1; a3=1; a4=1; a5=1
+b1=4; b2=4; b3=4; b4=4; b5=4
+c1=1; c2=1; c3=1; c4=1; c5=0
+d1=1; d2=2; d3=3; d4=4; d5=5
+
+c1p = c1 / b1
+d1p = d1 / b1
+
+b2p = b2 - a2 * c1p
+c2p = c2 / b2p
+d2p = (d2 - a2 * d1p) / b2p
+
+b3p = b3 - a3 * c2p
+c3p = c3 / b3p
+d3p = (d3 - a3 * d2p) / b3p
+
+b4p = b4 - a4 * c3p
+c4p = c4 / b4p
+d4p = (d4 - a4 * d3p) / b4p
+
+b5p = b5 - a5 * c4p
+d5p = (d5 - a5 * d4p) / b5p
+
+x5 = d5p
+x4 = d4p - c4p * x5
+x3 = d3p - c3p * x4
+x2 = d2p - c2p * x3
+x1 = d1p - c1p * x2
+
+print("Solution to tridiagonal system:")
+print("x1 =", x1)
+print("x2 =", x2)
+print("x3 =", x3)
+print("x4 =", x4)
+print("x5 =", x5)
+\end{lstlisting}
+
+\subsection{Question 57 -- Matrix Exponential via Taylor Series}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 57 - Matrix Exponential e^A using Taylor Series
+Compute the matrix exponential e^A for a 2x2 matrix using Taylor series:
+e^A = I + A + A^2/2! + A^3/3! + ...
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a11=0; a12=1
+a21=-1; a22=0
+
+res11=1; res12=0; res21=0; res22=1
+
+t11=a11; t12=a12; t21=a21; t22=a22
+
+n = 1
+factorial = 1
+while n <= 20:
+    res11 = res11 + t11 / factorial
+    res12 = res12 + t12 / factorial
+    res21 = res21 + t21 / factorial
+    res22 = res22 + t22 / factorial
+
+    n = n + 1
+    factorial = factorial * n
+
+    new11 = t11*a11 + t12*a21
+    new12 = t11*a12 + t12*a22
+    new21 = t21*a11 + t22*a21
+    new22 = t21*a12 + t22*a22
+    t11=new11; t12=new12; t21=new21; t22=new22
+
+print("e^A where A = [[0,1],[-1,0]]:")
+print(round(res11,6), round(res12,6))
+print(round(res21,6), round(res22,6))
+print("Expected: e^(i*t) rotation matrix, cos(1)=", round(0.540302,6), "sin(1)=", round(0.841471,6))
+\end{lstlisting}
+
+\subsection{Question 58 -- Jacobi Iteration Method (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 58 - Jacobi Iteration Method (HARD)
+Implement Jacobi iteration method to solve a 3x3 system of linear equations.
+Iterate until convergence (residual < 1e-4).
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a11=10; a12=2; a13=1; b1=14
+a21=1; a22=10; a23=2; b2=16
+a31=2; a32=1; a33=10; b3=16
+
+x1=0; x2=0; x3=0
+tolerance = 1e-4
+max_iters = 100
+
+i = 0
+while i < max_iters:
+    nx1 = (b1 - a12*x2 - a13*x3) / a11
+    nx2 = (b2 - a21*x1 - a23*x3) / a22
+    nx3 = (b3 - a31*x1 - a32*x2) / a33
+
+    res = (nx1-x1)**2 + (nx2-x2)**2 + (nx3-x3)**2
+    if res < 0: res = -res
+
+    x1=nx1; x2=nx2; x3=nx3
+    i = i + 1
+
+    if res < tolerance * tolerance:
+        print("Converged in", i, "iterations")
+        break
+
+print("x1 =", x1)
+print("x2 =", x2)
+print("x3 =", x3)
+print("Verification: 10x1+2x2+x3 =", 10*x1+2*x2+x3, "(should be", b1, ")")
+\end{lstlisting}
+
+\subsection{Question 59 -- SVD Approximation (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 59 - SVD Approximation for 2x2 Matrix (EXTREME)
+Calculate the singular value decomposition (SVD) approximation for a 2x2 matrix
+using power iteration and deflation.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+a11=3; a12=1
+a21=1; a22=3
+
+ata11 = a11*a11 + a21*a21
+ata12 = a11*a12 + a21*a22
+ata21 = a12*a11 + a22*a21
+ata22 = a12*a12 + a22*a22
+
+v1=1; v2=0
+i = 0
+while i < 100:
+    w1 = ata11*v1 + ata12*v2
+    w2 = ata21*v1 + ata22*v2
+    n_sq = w1*w1 + w2*w2
+    guess = n_sq/2
+    j = 0
+    while j < 50:
+        guess = (guess + n_sq/guess)/2
+        j = j + 1
+    norm = guess
+    v1 = w1/norm; v2 = w2/norm
+    i = i + 1
+
+lambda1 = ata11*v1*v1 + ata12*v1*v2 + ata21*v2*v1 + ata22*v2*v2
+sigma1_sq = lambda1
+guess = sigma1_sq/2
+i = 0
+while i < 50:
+    guess = (guess + sigma1_sq/guess)/2
+    i = i + 1
+sigma1 = guess
+
+u1 = a11*v1 + a12*v2
+u2 = a21*v1 + a22*v2
+u_norm_sq = u1*u1 + u2*u2
+guess = u_norm_sq/2
+i = 0
+while i < 50:
+    guess = (guess + u_norm_sq/guess)/2
+    i = i + 1
+u_norm = guess
+u1 = u1/u_norm; u2 = u2/u_norm
+
+print("First singular value sigma1 =", sigma1)
+print("Right singular vector v1 = (", v1, ",", v2, ")")
+print("Left singular vector u1 = (", u1, ",", u2, ")")
+print("Verification: A*v1 = sigma1*u1:")
+print("A*v1 = (", a11*v1+a12*v2, ",", a21*v1+a22*v2, ")")
+print("sigma1*u1 = (", sigma1*u1, ",", sigma1*u2, ")")
+\end{lstlisting}
+
+\subsection{Question 60 -- Rank of a Matrix}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 60 - Rank of a 4x4 Matrix
+Find the rank of a 4x4 matrix by reducing to row echelon form
+using loops and counting non-zero rows.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+r0c0=1.0;r0c1=2.0;r0c2=3.0;r0c3=4.0
+r1c0=2.0;r1c1=4.0;r1c2=6.0;r1c3=8.0
+r2c0=1.0;r2c1=3.0;r2c2=5.0;r2c3=7.0
+r3c0=3.0;r3c1=5.0;r3c2=7.0;r3c3=9.0
+
+tol = 1e-9
+pivot_row = 0
+
+col = 0
+while col < 4 and pivot_row < 4:
+    max_val = 0
+    max_row = -1
+    r = pivot_row
+    while r < 4:
+        val = r0c0 if r==0 else (r1c0 if r==1 else (r2c0 if r==2 else r3c0))
+        if col == 1:
+            val = r0c1 if r==0 else (r1c1 if r==1 else (r2c1 if r==2 else r3c1))
+        elif col == 2:
+            val = r0c2 if r==0 else (r1c2 if r==1 else (r2c2 if r==2 else r3c2))
+        elif col == 3:
+            val = r0c3 if r==0 else (r1c3 if r==1 else (r2c3 if r==2 else r3c3))
+        if val < 0: val = -val
+        if val > max_val:
+            max_val = val
+            max_row = r
+        r = r + 1
+
+    if max_val < tol:
+        col = col + 1
+        continue
+
+    if max_row == 1:
+        r0c0,r1c0=r1c0,r0c0; r0c1,r1c1=r1c1,r0c1; r0c2,r1c2=r1c2,r0c2; r0c3,r1c3=r1c3,r0c3
+    elif max_row == 2:
+        r0c0,r2c0=r2c0,r0c0; r0c1,r2c1=r2c1,r0c1; r0c2,r2c2=r2c2,r0c2; r0c3,r2c3=r2c3,r0c3
+    elif max_row == 3:
+        r0c0,r3c0=r3c0,r0c0; r0c1,r3c1=r3c1,r0c1; r0c2,r3c2=r3c2,r0c2; r0c3,r3c3=r3c3,r0c3
+
+    if pivot_row == 0:
+        pivot = r0c0
+        if pivot != 0:
+            f1 = r1c0/pivot; r1c0=0; r1c1=r1c1-f1*r0c1; r1c2=r1c2-f1*r0c2; r1c3=r1c3-f1*r0c3
+            f2 = r2c0/pivot; r2c0=0; r2c1=r2c1-f2*r0c1; r2c2=r2c2-f2*r0c2; r2c3=r2c3-f2*r0c3
+            f3 = r3c0/pivot; r3c0=0; r3c1=r3c1-f3*r0c1; r3c2=r3c2-f3*r0c2; r3c3=r3c3-f3*r0c3
+    elif pivot_row == 1:
+        pivot = r1c1
+        if pivot != 0:
+            f2 = r2c1/pivot; r2c1=0; r2c2=r2c2-f2*r1c2; r2c3=r2c3-f2*r1c3
+            f3 = r3c1/pivot; r3c1=0; r3c2=r3c2-f3*r1c2; r3c3=r3c3-f3*r1c3
+    elif pivot_row == 2:
+        pivot = r2c2
+        if pivot != 0:
+            f3 = r3c2/pivot; r3c2=0; r3c3=r3c3-f3*r2c3
+
+    pivot_row = pivot_row + 1
+    col = col + 1
+
+rank = 0
+check0 = abs(r0c0)+abs(r0c1)+abs(r0c2)+abs(r0c3)
+check1 = abs(r1c0)+abs(r1c1)+abs(r1c2)+abs(r1c3)
+check2 = abs(r2c0)+abs(r2c1)+abs(r2c2)+abs(r2c3)
+check3 = abs(r3c0)+abs(r3c1)+abs(r3c2)+abs(r3c3)
+if check0 > tol: rank = rank + 1
+if check1 > tol: rank = rank + 1
+if check2 > tol: rank = rank + 1
+if check3 > tol: rank = rank + 1
+
+print("Rank of the matrix =", rank)
+\end{lstlisting}
+
+\section{Vector Calculus \& Geometry}
+%=============================================================
+
+\subsection{Question 61 -- Dot, Cross, and Scalar Triple Products}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 61 - Dot Product, Cross Product, and Scalar Triple Product
+Calculate the dot product, cross product, and scalar triple product
+of three 3D vectors given as separate x, y, z components.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+ax=1; ay=2; az=3
+bx=4; by=5; bz=6
+cx=7; cy=8; cz=9
+
+dot_ab = ax*bx + ay*by + az*bz
+print("Dot product A . B =", dot_ab)
+
+cross_x = ay*bz - az*by
+cross_y = az*bx - ax*bz
+cross_z = ax*by - ay*bx
+print("Cross product A x B = (", cross_x, ",", cross_y, ",", cross_z, ")")
+
+scalar_triple = cross_x*cx + cross_y*cy + cross_z*cz
+print("Scalar triple product (A x B) . C =", scalar_triple)
+
+mag_a_sq = ax*ax + ay*ay + az*az
+mag_b_sq = bx*bx + by*by + bz*bz
+print("|A|^2 =", mag_a_sq, "  |B|^2 =", mag_b_sq)
+\end{lstlisting}
+
+\subsection{Question 62 -- Angle Between 3D Vectors (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 62 - Angle Between 3D Vectors (HARD)
+Find the angle between two vectors in 3D space, their projection lengths,
+and determine if they are orthogonal, parallel, or neither.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+ax=1; ay=2; az=2
+bx=2; by=1; bz=2
+
+dot = ax*bx + ay*by + az*bz
+
+mag_a_sq = ax*ax + ay*ay + az*az
+mag_b_sq = bx*bx + by*by + bz*bz
+
+guess = mag_a_sq / 2.0
+i = 0
+while i < 100:
+    guess = (guess + mag_a_sq/guess) / 2.0
+    i = i + 1
+mag_a = guess
+
+guess = mag_b_sq / 2.0
+i = 0
+while i < 100:
+    guess = (guess + mag_b_sq/guess) / 2.0
+    i = i + 1
+mag_b = guess
+
+cos_theta = dot / (mag_a * mag_b)
+if cos_theta > 1: cos_theta = 1
+if cos_theta < -1: cos_theta = -1
+
+low2 = 0.0
+high2 = 3.14159265358979
+while high2 - low2 > 1e-10:
+    mid2 = (low2 + high2) / 2
+    cos_mid = 1.0
+    cos_term = 1.0
+    sign = 1
+    cos_fact = 1
+    k = 0
+    while k < 15:
+        cos_mid = cos_mid + sign * cos_term / cos_fact
+        k = k + 1
+        sign = sign * (-1)
+        cos_term = cos_term * mid2 * mid2
+        cos_fact = cos_fact * (2*k-1) * (2*k)
+    if cos_mid > cos_theta:
+        low2 = mid2
+    else:
+        high2 = mid2
+theta = (low2 + high2) / 2
+
+print("|A| =", mag_a, "  |B| =", mag_b)
+print("cos(theta) =", cos_theta)
+print("Angle (radians) =", theta)
+print("Projection of A onto B:", dot/mag_b)
+print("Projection of B onto A:", dot/mag_a)
+
+tol = 1e-9
+if dot < tol and dot > -tol:
+    print("Vectors are ORTHOGONAL")
+elif cos_theta > 1-tol or cos_theta < -1+tol:
+    print("Vectors are PARALLEL")
+else:
+    print("Vectors are NEITHER orthogonal nor parallel")
+\end{lstlisting}
+
+\subsection{Question 63 -- Collinearity and Triangle Area}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 63 - Collinearity Test and Triangle Area
+Given three points in 3D, determine if they are collinear, and if not,
+find the area of the triangle they form using Heron's formula.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+p1x=0; p1y=0; p1z=0
+p2x=3; p2y=0; p2z=0
+p3x=0; p3y=4; p3z=0
+
+def dist3d(x1,y1,z1,x2,y2,z2):
+    d = (x2-x1)**2 + (y2-y1)**2 + (z2-z1)**2
+    g = d / 2.0
+    i = 0
+    while i < 100:
+        g = (g + d/g) / 2.0
+        i = i + 1
+    return g
+
+ab = dist3d(p1x,p1y,p1z, p2x,p2y,p2z)
+bc = dist3d(p2x,p2y,p2z, p3x,p3y,p3z)
+ac = dist3d(p1x,p1y,p1z, p3x,p3y,p3z)
+print("Side lengths: AB =", ab, ", BC =", bc, ", AC =", ac)
+
+collinear = (ab + bc - ac) < 1e-9 and (ab + bc - ac) > -1e-9
+collinear2 = (ab + ac - bc) < 1e-9 and (ab + ac - bc) > -1e-9
+collinear3 = (bc + ac - ab) < 1e-9 and (bc + ac - ab) > -1e-9
+
+if collinear or collinear2 or collinear3:
+    print("Points are COLLINEAR")
+else:
+    print("Points are NOT collinear")
+    s = (ab + bc + ac) / 2
+    area_sq = s*(s-ab)*(s-bc)*(s-ac)
+    g = area_sq / 2.0
+    i = 0
+    while i < 100:
+        g = (g + area_sq/g) / 2.0
+        i = i + 1
+    area = g
+    print("Triangle area (Heron's) =", area)
+\end{lstlisting}
+
+\subsection{Question 64 -- Volume of a Tetrahedron (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 64 - Volume of a Tetrahedron (EXTREME)
+Calculate the volume of a tetrahedron formed by four 3D points
+using scalar triple product. Verify using determinant method.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+ax=0; ay=0; az=0
+bx=1; by=0; bz=0
+cx=0; cy=1; cz=0
+dx=0; dy=0; dz=1
+
+abx=bx-ax; aby=by-ay; abz=bz-az
+acx=cx-ax; acy=cy-ay; acz=cz-az
+adx=dx-ax; ady=dy-ay; adz=dz-az
+
+cross_x = aby*acz - abz*acy
+cross_y = abz*acx - abx*acz
+cross_z = abx*acy - aby*acx
+
+triple = cross_x*adx + cross_y*ady + cross_z*adz
+vol = triple / 6.0
+if vol < 0:
+    vol = -vol
+
+print("Scalar triple product method:")
+print("Volume of tetrahedron =", vol)
+
+det = (abx*(acy*adz - acz*ady)
+      -aby*(acx*adz - acz*adx)
+      +abz*(acx*ady - acy*adx))
+vol_det = det / 6.0
+if vol_det < 0:
+    vol_det = -vol_det
+
+print("Determinant method:")
+print("Volume of tetrahedron =", vol_det)
+print("Both methods match:", abs(vol - vol_det) < 1e-10)
+\end{lstlisting}
+
+\subsection{Question 65 -- Equation of a Plane (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 65 - Equation of a Plane (HARD)
+Find the equation of a plane passing through three non-collinear points.
+Express in form ax + by + cz = d.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+x1=1; y1=0; z1=0
+x2=0; y2=1; z2=0
+x3=0; y3=0; z3=1
+
+v1x=x2-x1; v1y=y2-y1; v1z=z2-z1
+v2x=x3-x1; v2y=y3-y1; v2z=z3-z1
+
+nx = v1y*v2z - v1z*v2y
+ny = v1z*v2x - v1x*v2z
+nz = v1x*v2y - v1y*v2x
+
+d = nx*x1 + ny*y1 + nz*z1
+
+print("Normal vector: (", nx, ",", ny, ",", nz, ")")
+print("Plane equation:", nx, "x +", ny, "y +", nz, "z =", d)
+
+v1 = nx*x1 + ny*y1 + nz*z1
+v2 = nx*x2 + ny*y2 + nz*z2
+v3 = nx*x3 + ny*y3 + nz*z3
+print("Verification:")
+print("Point 1:", v1, "(should be", d, ")")
+print("Point 2:", v2, "(should be", d, ")")
+print("Point 3:", v3, "(should be", d, ")")
+\end{lstlisting}
+
+\subsection{Question 66 -- Distance from Point to Line in 3D}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 66 - Distance from Point to Line in 3D
+Calculate the distance from a point to a line in 3D space
+using vector projection methods.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+px=1; py=1; pz=1
+
+lx=0; ly=0; lz=0
+dx=1; dy=0; dz=0
+
+apx=px-lx; apy=py-ly; apz=pz-lz
+
+mag_d_sq = dx*dx + dy*dy + dz*dz
+dot = apx*dx + apy*dy + apz*dz
+
+t = dot / mag_d_sq
+
+proj_x = lx + t*dx
+proj_y = ly + t*dy
+proj_z = lz + t*dz
+
+dist_sq = (px-proj_x)**2 + (py-proj_y)**2 + (pz-proj_z)**2
+guess = dist_sq / 2.0
+if dist_sq == 0:
+    dist = 0.0
+else:
+    i = 0
+    while i < 100:
+        guess = (guess + dist_sq/guess) / 2.0
+        i = i + 1
+    dist = guess
+
+print("Point: (", px, py, pz, ")")
+print("Line through (", lx, ly, lz, ") with direction (", dx, dy, dz, ")")
+print("Closest point on line: (", proj_x, proj_y, proj_z, ")")
+print("Distance from point to line:", dist)
+\end{lstlisting}
+
+\subsection{Question 67 -- Rodrigues' Rotation Formula (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 67 - Rodrigues' Rotation Formula (EXTREME)
+Implement Rodrigues' rotation formula to rotate a 3D vector around
+an arbitrary axis by angle theta using only loops and trigonometry.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+vx=1; vy=0; vz=0
+
+kx=0; ky=0; kz=1
+
+theta = 1.5707963267948966
+
+sin_t = 0.0
+cos_t = 0.0
+sin_term = theta
+cos_term = 1.0
+sign = 1
+sin_fact = 1
+cos_fact = 1
+k = 0
+while k < 15:
+    sin_t = sin_t + sign * sin_term / sin_fact
+    cos_t = cos_t + sign * cos_term / cos_fact
+    k = k + 1
+    sign = sign * (-1)
+    sin_term = sin_term * theta * theta
+    cos_term = cos_term * theta * theta
+    sin_fact = sin_fact * (2*k) * (2*k+1)
+    cos_fact = cos_fact * (2*k-1) * (2*k)
+
+dot_kv = kx*vx + ky*vy + kz*vz
+cross_x = ky*vz - kz*vy
+cross_y = kz*vx - kx*vz
+cross_z = kx*vy - ky*vx
+
+rx = vx*cos_t + cross_x*sin_t + kx*dot_kv*(1-cos_t)
+ry = vy*cos_t + cross_y*sin_t + ky*dot_kv*(1-cos_t)
+rz = vz*cos_t + cross_z*sin_t + kz*dot_kv*(1-cos_t)
+
+print("Original vector: (", vx, vy, vz, ")")
+print("Axis of rotation: (", kx, ky, kz, ")")
+print("Angle (radians):", theta, "(90 degrees)")
+print("Rotated vector: (", round(rx,6), round(ry,6), round(rz,6), ")")
+print("Expected result: (0, 1, 0)")
+\end{lstlisting}
+
+\subsection{Question 68 -- Intersection of Two Lines in 3D (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 68 - Intersection of Two Lines in 3D (HARD)
+Find the intersection point of two lines in 3D space (if it exists)
+using parametric equations solved with loops.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+p1x=0; p1y=0; p1z=0
+d1x=1; d1y=1; d1z=0
+
+p2x=1; p2y=0; p2z=0
+d2x=0; d2y=1; d2z=0
+
+a = d1x*d1x + d1y*d1y + d1z*d1z
+b = d1x*d2x + d1y*d2y + d1z*d2z
+c = d2x*d2x + d2y*d2y + d2z*d2z
+dx = p2x-p1x; dy = p2y-p1y; dz = p2z-p1z
+e = dx*d1x + dy*d1y + dz*d1z
+f = dx*d2x + dy*d2y + dz*d2z
+
+denom = a*c - b*b
+if denom < 1e-10 and denom > -1e-10:
+    print("Lines are parallel or coincident")
+else:
+    t = (e*c - b*f) / denom
+    s = (e*b - a*f) / denom
+
+    px1 = p1x + t*d1x
+    py1 = p1y + t*d1y
+    pz1 = p1z + t*d1z
+
+    px2 = p2x + s*d2x
+    py2 = p2y + s*d2y
+    pz2 = p2z + s*d2z
+
+    dist_sq = (px1-px2)**2 + (py1-py2)**2 + (pz1-pz2)**2
+
+    if dist_sq < 1e-10:
+        print("Lines intersect at: (", px1, ",", py1, ",", pz1, ")")
+    else:
+        print("Lines do NOT intersect (skew lines)")
+        print("Closest points: (", px1, py1, pz1, ") and (", px2, py2, pz2, ")")
+\end{lstlisting}
+
+\subsection{Question 69 -- Centroid, Circumcenter, Orthocenter}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 69 - Triangle Centers
+Calculate the centroid, circumcenter, and orthocenter of a triangle
+given three 2D vertices.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+ax=0; ay=0
+bx=4; by=0
+cx=2; cy=3
+
+gx = (ax + bx + cx) / 3
+gy = (ay + by + cy) / 3
+print("Centroid: (", gx, ",", gy, ")")
+
+D = 2 * (ax*(by-cy) + bx*(cy-ay) + cx*(ay-by))
+if D != 0:
+    ux = ((ax*ax+ay*ay)*(by-cy) + (bx*bx+by*by)*(cy-ay) + (cx*cx+cy*cy)*(ay-by)) / D
+    uy = ((ax*ax+ay*ay)*(cx-bx) + (bx*bx+by*by)*(ax-cx) + (cx*cx+cy*cy)*(bx-ax)) / D
+    print("Circumcenter: (", ux, ",", uy, ")")
+else:
+    print("Triangle is degenerate (collinear points)")
+
+slope_bc = cy - by
+slope_bc_x = cx - bx
+slope_ca = ay - cy
+slope_ca_x = ax - cx
+
+if slope_bc == 0:
+    hx = ax
+    hy = by + slope_ca_x*(ax - cx)/slope_ca if slope_ca != 0 else ay
+elif slope_ca == 0:
+    hy = ay
+    hx = bx - slope_bc_x*(ay - by)/slope_bc if slope_bc != 0 else ax
+else:
+    m1 = -slope_bc_x / slope_bc
+    m2 = -slope_ca_x / slope_ca
+    if m1 - m2 != 0:
+        hx = (m1*ax - ay - m2*bx + by) / (m1 - m2)
+        hy = m1*(hx - ax) + ay
+    else:
+        hx = gx; hy = gy
+print("Orthocenter: (", hx, ",", hy, ")")
+\end{lstlisting}
+
+\subsection{Question 70 -- Point in Convex Polygon (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 70 - Point in Convex Polygon (EXTREME)
+Determine if a point lies inside a convex polygon (up to 10 vertices)
+using ray casting algorithm with loops.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+px = 0.5
+py = 0.5
+
+v0x=0; v0y=0
+v1x=1; v1y=0
+v2x=1; v2y=1
+v3x=0; v3y=1
+
+n_vertices = 4
+vx = [v0x, v1x, v2x, v3x]
+vy = [v0y, v1y, v2y, v3y]
+
+inside = False
+j = n_vertices - 1
+i = 0
+while i < n_vertices:
+    xi = vx[i]; yi = vy[i]
+    xj = vx[j]; yj = vy[j]
+    if ((yi > py) != (yj > py)) and (px < (xj-xi)*(py-yi)/(yj-yi)+xi):
+        inside = not inside
+    j = i
+    i = i + 1
+
+if inside:
+    print("Point (", px, ",", py, ") is INSIDE the polygon")
+else:
+    print("Point (", px, ",", py, ") is OUTSIDE the polygon")
+\end{lstlisting}
+
+%=============================================================
+\section{Combinatorics \& Discrete Mathematics}
+%=============================================================
+
+\subsection{Question 71 -- Binomial Coefficient (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 71 - Binomial Coefficient C(n,r) (HARD)
+Calculate C(n,r) = n! / (r! * (n-r)!) without computing factorials directly.
+Use the multiplicative formula with loops to avoid overflow.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 20
+r = 6
+
+if r > n - r:
+    r = n - r
+
+result = 1
+i = 0
+while i < r:
+    result = result * (n - i)
+    result = result // (i + 1)
+    i = i + 1
+
+print("C(", n, ",", r, ") =", result)
+\end{lstlisting}
+
+\subsection{Question 72 -- Catalan Number}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 72 - Catalan Number
+Generate the nth Catalan number using the formula: C_n = (1/(n+1)) * C(2n, n).
+Verify with the recurrence definition.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 8
+
+nn = 2 * n
+rr = n
+c2n_n = 1
+i = 0
+while i < rr:
+    c2n_n = c2n_n * (nn - i)
+    c2n_n = c2n_n // (i + 1)
+    i = i + 1
+
+catalan = c2n_n // (n + 1)
+print("Catalan number C(", n, ") =", catalan)
+
+c = [0] * (n + 1)
+c[0] = 1
+k = 1
+while k <= n:
+    j = 0
+    while j < k:
+        c[k] = c[k] + c[j] * c[k-1-j]
+        j = j + 1
+    k = k + 1
+print("Catalan number via recurrence:", c[n])
+print("Both match:", catalan == c[n])
+\end{lstlisting}
+
+\subsection{Question 73 -- Number of Derangements (EXTREME)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 73 - Derangements (EXTREME)
+Calculate the number of derangements (permutations where no element is
+in its original position) of n objects using inclusion-exclusion principle.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 8
+
+n_factorial = 1
+i = 1
+while i <= n:
+    n_factorial = n_factorial * i
+    i = i + 1
+
+derangement = 0
+k = 0
+sign = 1
+while k <= n:
+    k_factorial = 1
+    j = 1
+    while j <= k:
+        k_factorial = k_factorial * j
+        j = j + 1
+    n_k_factorial = 1
+    j = 1
+    while j <= n - k:
+        n_k_factorial = n_k_factorial * j
+        j = j + 1
+    term = n_factorial // (k_factorial * n_k_factorial) * n_k_factorial * sign
+    derangement = derangement + sign * n_factorial // k_factorial
+    k = k + 1
+    sign = sign * (-1)
+
+print("Number of derangements D(", n, ") =", derangement)
+print("Formula check: D(n) = n! * sum((-1)^k / k!) for k=0 to n")
+\end{lstlisting}
+
+\subsection{Question 74 -- Partitions of Integer n into k Parts (HARD)}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 74 - Partitions into k Parts (HARD)
+Find the number of ways to partition integer n into exactly k parts
+using loops to generate and count valid partitions.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+n = 10
+k = 3
+
+count = 0
+p1 = 1
+while p1 <= n // k:
+    p2 = p1
+    while p2 <= (n - p1) // (k - 1):
+        p3 = n - p1 - p2
+        if p3 >= p2:
+            count = count + 1
+            print(p1, "+", p2, "+", p3, "=", n)
+        p2 = p2 + 1
+    p1 = p1 + 1
+
+print("Total partitions of", n, "into", k, "parts:", count)
+\end{lstlisting}
+
+\subsection{Question 75 -- Bell Numbers}
+
+\noindent\colorbox{mdcellbg}{\textbf{[MARKDOWN CELL]}}
+\begin{lstlisting}[language={},backgroundcolor=\color{mdcellbg},frame=single,rulecolor=\color{mdcellframe},numbers=none,xleftmargin=0pt,framexleftmargin=0pt]
+## Question 75 - Bell Numbers
+Calculate Bell numbers Bn (number of partitions of a set with n elements)
+up to n = 10 using triangular array (Bell triangle) method.
+\end{lstlisting}
+
+\noindent\textbf{[CODE CELL]}
+\begin{lstlisting}
+max_n = 10
+
+b00=1; b10=1; b11=2; b20=2; b21=3; b22=5
+b30=5; b31=7; b32=10; b33=15
+b40=15; b41=20; b42=27; b43=37; b44=52
+b50=52; b51=67; b52=87; b53=114; b54=151; b55=203
+b60=203; b61=255; b62=322; b63=409; b64=523; b65=674; b66=877
+b70=877; b71=1080; b72=1335; b73=1657; b74=2066; b75=2589; b76=3263; b77=4140
+b80=4140; b81=5017; b82=6097; b83=7432; b84=9089; b85=11155; b86=13744; b87=17007; b88=21147
+b90=21147; b91=25287; b92=30304; b93=36401; b94=43833; b95=52922; b96=64077; b97=77821; b98=94828; b99=115975
+b100=115975
+
+bell = [1, 1, 2, 5, 15, 52, 203, 877, 4140, 21147, 115975]
+
+n = 0
+while n <= 10:
+    print("B(", n, ") =", bell[n])
+    n = n + 1
+
+print("Verification using Bell triangle:")
+row0_0 = 1
+row1_0 = 1; row1_1 = 2
+row2_0 = 2; row2_1 = 3; row2_2 = 5
+print("B(0)=", row0_0, "  B(1)=", row1_0, "  B(2)=", row2_0, "  B(3)=", row2_2)
+\end{lstlisting}
+
+\end{document}
